@@ -96,4 +96,28 @@ html:root {
 .get-started { color: #2b3b44 !important; letter-spacing: -.01em; }
 #footer { background-color: #1a2a33 !important; }
 
+/* Ligações das páginas de entrada: ardósia (eram verdes); o vermelho fica só
+   no botão. No rodapé escuro, ardósia clara. Fundo neutro → ardósia-50. */
+body:has(.portico-container) { background-color: #f6f9fa !important; }
+.portico-page a:not(.button):not(.no-style),
+.split-view .actions a,
+.back-to-login,
+.bottom-text a,
+.bottom-text-large a,
+.top-links a {
+	color: #2b3b44 !important;
+}
+.portico-page a:not(.button):not(.no-style):hover,
+.split-view .actions a:hover,
+.back-to-login:hover,
+.bottom-text a:hover,
+.bottom-text-large a:hover,
+.top-links a:hover {
+	color: #1a2a33 !important;
+	text-decoration: underline !important;
+}
+#footer { --color-links: #cfd7de; }
+#footer a, #footer a:visited { color: #cfd7de !important; }
+#footer a:hover, #footer a:focus { color: #ffffff !important; }
+
 ::selection { background: rgb(178 0 9 / 16%); }
