@@ -172,6 +172,7 @@ RUN set -eu; \
 # em TODAS as páginas — o que deitou o Chat abaixo com 500 a 25-09-2026.
 # Caminho literal, com versão à mão para a cache.
 COPY marca/orbit.css /home/zulip/prod-static/orbit-marca.css
+COPY marca/ficheiros/fontes/ /home/zulip/prod-static/orbit-fontes/
 COPY marca/ficheiros/chat-icone.png /home/zulip/prod-static/images/favicon.png
 COPY marca/ficheiros/chat-icone.svg /home/zulip/prod-static/images/favicon.svg
 
@@ -179,8 +180,26 @@ RUN set -eu; \
     F=/home/zulip/deployments/current/templates/zerver/base.html; \
     grep -q "orbit-marca.css" "$F" && { echo "ja referenciada"; exit 0; }; \
     grep -q "{% block webpack %}" "$F" || { echo "ERRO: o base.html mudou de forma"; exit 1; }; \
-    sed -i "s#{% block webpack %}#<link rel=\"stylesheet\" href=\"/static/orbit-marca.css?v=1\" />\n        {% block webpack %}#" "$F"; \
+    sed -i "s#{% block webpack %}#<link rel=\"stylesheet\" href=\"/static/orbit-marca.css?v=2\" />\n        {% block webpack %}#" "$F"; \
     grep -q "orbit-marca.css" "$F" || { echo "ERRO: a folha de estilo nao ficou referenciada"; exit 1; }; \
     echo "folha de estilo da marca referenciada no base.html"
 
 USER root
+
+# 9. Letra e paleta Stratechna (16-11-2026, PLANO-ASPECTO-ORBIT-APPS.md §1).
+#
+# A letra DM Sans vem na imagem (orbit-fontes/, caminho literal pela mesma razão
+# do passo 8) — nada vai ao Google. As fichas de cor neutras do Zulip passam a
+# ardósia com a mesma luminosidade: o paleta.py lê-as dos pacotes DESTA versão
+# e acrescenta as redefinições ao fim da nossa folha; falha se a forma mudar.
+COPY marca/paleta.py /tmp/paleta.py
+RUN set -eu; \
+    python3 /tmp/paleta.py /home/zulip/prod-static/webpack-bundles /tmp/paleta.css; \
+    cat /tmp/paleta.css >> /home/zulip/prod-static/orbit-marca.css; \
+    rm -f /tmp/paleta.py /tmp/paleta.css; \
+    for f in dm-sans-latin-wght-normal.woff2 dm-sans-latin-ext-wght-normal.woff2 dm-sans-latin-wght-italic.woff2; do \
+      [ -s "/home/zulip/prod-static/orbit-fontes/$f" ] || { echo "ERRO: falta a letra $f"; exit 1; }; \
+    done; \
+    grep -q "orbit-marca.css?v=2" /home/zulip/deployments/current/templates/zerver/base.html \
+      || { echo "ERRO: a folha nao esta na versao 2 no base.html"; exit 1; }; \
+    echo "letra e paleta Stratechna aplicadas"

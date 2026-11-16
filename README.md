@@ -51,3 +51,13 @@ A instalação e a configuração de produção vivem no `docker-compose.yml` do
 que estão lá documentados: o `LOADBALANCER_IPS` é **obrigatório** atrás do
 Traefik (sem ele o Zulip devolve 500 a tudo), e o memcached com SASL exige a base
 de utilizadores criada antes do arranque.
+
+## Imagem e construção (16-11-2026)
+
+A camada de marca (ver `Dockerfile`) constrói-se no GitHub Actions
+(`.github/workflows/build.yml`) e publica-se em
+`ghcr.io/stratechna/stratechna-chat:<versão>` só depois de `marca/verificar.sh`
+passar. **Nunca se constrói no StratechnaApps02** — o servidor só faz `docker pull`.
+A letra DM Sans (`marca/ficheiros/fontes/`, SIL OFL) e a paleta ardósia
+(`marca/orbit.css` + `marca/paleta.py`, que converte as fichas neutras do Zulip
+desta versão) seguem `docs/PLANO-ASPECTO-ORBIT-APPS.md` §1 do stratechna-work.

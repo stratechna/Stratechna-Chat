@@ -1,0 +1,25 @@
+#!/bin/bash
+# Verificação depois do build, sem arrancar o Zulip (precisa de PostgreSQL,
+# RabbitMQ, memcached e Redis): inspecciona a imagem por dentro e falha se
+# alguma peça da marca faltar.
+# Uso: marca/verificar.sh <imagem>     (corre no workflow antes de publicar)
+set -uo pipefail
+IMG=${1:?uso: verificar.sh <imagem>}
+docker run --rm --entrypoint bash "$IMG" -c '
+F=0; falha() { F=$((F+1)); echo "  FALHA: $1"; }; ok() { echo "  ok: $1"; }
+S=/home/zulip/prod-static; D=/home/zulip/deployments/current
+C=$S/orbit-marca.css
+[ -s "$C" ] && ok "folha da marca" || falha "falta $C"
+grep -q "#b20009" "$C" && ok "vermelho de acção" || falha "folha sem #b20009"
+n=$(grep -c "^\s*--color-.*light-dark(" "$C"); [ "$n" -ge 120 ] && ok "paleta ardósia: $n fichas" || falha "paleta com só $n fichas"
+grep -q "font-family: \"DM Sans\"" "$C" && ok "DM Sans na folha" || falha "folha sem DM Sans"
+grep -qi "googleapis\|gstatic" "$C" && falha "pedido ao Google Fonts" || ok "nada vai ao Google Fonts"
+for f in dm-sans-latin-wght-normal.woff2 dm-sans-latin-ext-wght-normal.woff2 dm-sans-latin-wght-italic.woff2 LICENSE-DM-Sans.txt; do
+  [ -s "$S/orbit-fontes/$f" ] && ok "orbit-fontes/$f" || falha "falta orbit-fontes/$f"
+done
+grep -q "orbit-marca.css?v=2" $D/templates/zerver/base.html && ok "base.html na versão 2" || falha "base.html sem a folha v2"
+n=$(grep -rl "Zulip</title>" $D/templates | wc -l); [ "$n" = 0 ] && ok "títulos sem o nome do fabricante" || falha "$n títulos com «Zulip»"
+grep -q "from_name = settings.INSTALLATION_NAME" $D/zerver/lib/send_email.py && ok "remetente do correio" || falha "remetente do correio"
+grep -q "Powered by <a href=\"https://stratechna.com/orbit/\">" $D/templates/zerver/footer.html && ok "rodapé" || falha "rodapé"
+echo; [ $F = 0 ] && echo "VERIFICAÇÃO OK" || { echo "VERIFICAÇÃO FALHOU ($F)"; exit 1; }
+'
