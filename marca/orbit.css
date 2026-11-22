@@ -81,10 +81,10 @@ html:root {
 	--color-background-brand-borderless-action-button-active: light-dark(rgb(26 42 51 / 10%), rgb(200 214 224 / 12%));
 	--color-background-brand-icon-button-square-hover: light-dark(rgb(26 42 51 / 5%), rgb(200 214 224 / 7%));
 	--color-background-brand-icon-button-square-active: light-dark(rgb(26 42 51 / 10%), rgb(200 214 224 / 12%));
-	--color-background-brand-banner: light-dark(#eff3f6, #1a2a33);
+	--color-background-brand-banner: light-dark(#eff3f6, #161a1d);
 	--color-border-brand-banner: light-dark(rgb(44 65 78 / 40%), rgb(147 162 175 / 40%));
 	/* As páginas de entrada (portico) */
-	--color-footer-background: #1a2a33;
+	--color-footer-background: #161a1d;
 }
 
 /* ── Páginas de entrada (portico) ───────────────────────────────────────────
@@ -94,7 +94,7 @@ html:root {
 .new-style button:active { background-color: #730006 !important; }
 .new-style button:focus { outline-color: rgb(178 0 9 / 35%) !important; }
 .get-started { color: #2b3b44 !important; letter-spacing: -.01em; }
-#footer { background-color: #1a2a33 !important; }
+#footer { background-color: #161a1d !important; }
 
 /* Ligações das páginas de entrada: ardósia (eram verdes); o vermelho fica só
    no botão. No rodapé escuro, ardósia clara. Fundo neutro → ardósia-50. */

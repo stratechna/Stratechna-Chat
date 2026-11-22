@@ -180,7 +180,7 @@ RUN set -eu; \
     F=/home/zulip/deployments/current/templates/zerver/base.html; \
     grep -q "orbit-marca.css" "$F" && { echo "ja referenciada"; exit 0; }; \
     grep -q "{% block webpack %}" "$F" || { echo "ERRO: o base.html mudou de forma"; exit 1; }; \
-    sed -i "s#{% block webpack %}#<link rel=\"stylesheet\" href=\"/static/orbit-marca.css?v=3\" />\n        <script src=\"https://orbit.stratechna.com/assets/orbit/js/orbit-barra-loader.js\" data-app=\"chat\" data-sitio=\"baixo-esquerda\" defer></script>\n        {% block webpack %}#" "$F"; \
+    sed -i "s#{% block webpack %}#<link rel=\"stylesheet\" href=\"/static/orbit-marca.css?v=4\" />\n        <script src=\"https://orbit.stratechna.com/assets/orbit/js/orbit-barra-loader.js\" data-app=\"chat\" data-sitio=\"baixo-esquerda\" defer></script>\n        {% block webpack %}#" "$F"; \
     grep -q "orbit-marca.css" "$F" || { echo "ERRO: a folha de estilo nao ficou referenciada"; exit 1; }; \
     echo "folha de estilo da marca referenciada no base.html"
 
@@ -200,6 +200,6 @@ RUN set -eu; \
     for f in dm-sans-latin-wght-normal.woff2 dm-sans-latin-ext-wght-normal.woff2 dm-sans-latin-wght-italic.woff2; do \
       [ -s "/home/zulip/prod-static/orbit-fontes/$f" ] || { echo "ERRO: falta a letra $f"; exit 1; }; \
     done; \
-    grep -q "orbit-marca.css?v=3" /home/zulip/deployments/current/templates/zerver/base.html \
+    grep -q "orbit-marca.css?v=4" /home/zulip/deployments/current/templates/zerver/base.html \
       || { echo "ERRO: a folha nao esta na versao 3 no base.html"; exit 1; }; \
     echo "letra e paleta Stratechna aplicadas"
