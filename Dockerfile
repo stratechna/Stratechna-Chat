@@ -230,6 +230,10 @@ COPY marca/app_inserir.py /tmp/app_inserir.py
 # nosso: «Adicionar ao ecrã principal» mostrava o logótipo do fabricante (27-11-2026). O ficheiro passa a ser o ícone
 # do Chat — o mesmo nome, por isso o template fica intocado; idem para os ícones de 128/512 px.
 COPY marca/app/apple-touch-icon.png /home/zulip/prod-static/images/logo/apple-touch-icon-precomposed.png
+# O ícone do separador que a app troca depois de entrar (com e sem o número de não lidas): marca/favicon.py.
+COPY marca/favicon.py /tmp/favicon.py
+COPY marca/app/fonte/chat.svg /tmp/chat.svg
+RUN python3 /tmp/favicon.py /home/zulip/prod-static/webpack-bundles /tmp/chat.svg && rm -f /tmp/favicon.py /tmp/chat.svg
 COPY marca/app/icone-512.png /home/zulip/prod-static/images/logo/zulip-icon-512x512.png
 COPY marca/app/icone-192.png /home/zulip/prod-static/images/logo/zulip-icon-128x128.png
 RUN set -eu; \
