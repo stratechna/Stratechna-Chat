@@ -20,6 +20,7 @@ done
 grep -q "orbit-marca.css?v=5" $D/templates/zerver/base.html && ok "base.html na versão 5" || falha "base.html sem a folha v5"
 grep -q "orbit-app/manifest.json" $D/templates/zerver/base.html && ok "app (PWA) no base.html" || falha "base.html sem o manifesto"
 for f in manifest.json sw.js orbit-app.js sem-ligacao.html icone-192.png icone-512.png icone-maskable-512.png apple-touch-icon.png logotipo.png; do [ -s "$S/orbit-app/$f" ] && ok "orbit-app/$f" || falha "falta orbit-app/$f"; done
+cmp -s "$S/images/logo/apple-touch-icon-precomposed.png" "$S/orbit-app/apple-touch-icon.png" && ok "ícone do iPhone na página da app é o do Chat" || falha "apple-touch-icon-precomposed ainda é o do Zulip"
 grep -q "location = /orbit-sw.js" /etc/nginx/zulip-include/app.d/orbit-app.conf && ok "nginx: service worker" || falha "nginx sem /orbit-sw.js"
 grep -q "signup-link-wrapper" "$C" && ok "registo escondido (só convites)" || falha "folha sem o registo escondido"
 n=$(grep -rl "Zulip</title>" $D/templates | wc -l); [ "$n" = 0 ] && ok "títulos sem o nome do fabricante" || falha "$n títulos com «Zulip»"

@@ -226,6 +226,12 @@ RUN set -eu; \
 COPY marca/app/ /home/zulip/prod-static/orbit-app/
 COPY marca/app/nginx-orbit-app.conf /etc/nginx/zulip-include/app.d/orbit-app.conf
 COPY marca/app_inserir.py /tmp/app_inserir.py
+# A página da app (depois de entrar) tem um `apple-touch-icon-precomposed` próprio do Zulip, que o iPhone prefere ao
+# nosso: «Adicionar ao ecrã principal» mostrava o logótipo do fabricante (27-11-2026). O ficheiro passa a ser o ícone
+# do Chat — o mesmo nome, por isso o template fica intocado; idem para os ícones de 128/512 px.
+COPY marca/app/apple-touch-icon.png /home/zulip/prod-static/images/logo/apple-touch-icon-precomposed.png
+COPY marca/app/icone-512.png /home/zulip/prod-static/images/logo/zulip-icon-512x512.png
+COPY marca/app/icone-192.png /home/zulip/prod-static/images/logo/zulip-icon-128x128.png
 RUN set -eu; \
     A=/home/zulip/prod-static/orbit-app; \
     rm -rf "$A/fonte" "$A/gerar.sh" "$A/LEIA-ME.md" "$A/nginx-orbit-app.conf"; \
