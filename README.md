@@ -61,3 +61,10 @@ passar. **Nunca se constrói no StratechnaApps02** — o servidor só faz `docke
 A letra DM Sans (`marca/ficheiros/fontes/`, SIL OFL) e a paleta ardósia
 (`marca/orbit.css` + `marca/paleta.py`, que converte as fichas neutras do Zulip
 desta versão) seguem `docs/PLANO-ASPECTO-ORBIT-APPS.md` §1 do stratechna-work.
+
+## App instalável (PWA) e avisos — 27-11-2026
+
+- `marca/app/` — manifesto, ícones, ecrãs de arranque, service worker e `orbit-app.js` (passo 10 do Dockerfile); ver `marca/app/LEIA-ME.md`.
+- `marca/traducoes/` — o pt-PT que faltava ao Zulip (640 textos da app, 196 do servidor), aplicado no passo 0 por `marca/traducoes_aplicar.py`. `origem/` e `por-traduzir-*` são o estado do Zulip 11.2 de onde se partiu.
+- `avisos/` — serviço `chat-avisos` (imagem `ghcr.io/stratechna/stratechna-chat-avisos`): fica em `ZULIP_SERVICES_URL`, envia por Web Push os avisos dos aparelhos `wp:` e reencaminha tudo o resto para `push.zulipchat.com`.
+- Plano e decisões: `docs/PLANO-CHAT-PWA.md` no repositório stratechna-work.

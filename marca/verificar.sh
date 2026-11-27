@@ -17,7 +17,11 @@ grep -qi "googleapis\|gstatic" "$C" && falha "pedido ao Google Fonts" || ok "nad
 for f in dm-sans-latin-wght-normal.woff2 dm-sans-latin-ext-wght-normal.woff2 dm-sans-latin-wght-italic.woff2 LICENSE-DM-Sans.txt; do
   [ -s "$S/orbit-fontes/$f" ] && ok "orbit-fontes/$f" || falha "falta orbit-fontes/$f"
 done
-grep -q "orbit-marca.css?v=4" $D/templates/zerver/base.html && ok "base.html na versão 4" || falha "base.html sem a folha v4"
+grep -q "orbit-marca.css?v=5" $D/templates/zerver/base.html && ok "base.html na versão 5" || falha "base.html sem a folha v5"
+grep -q "orbit-app/manifest.json" $D/templates/zerver/base.html && ok "app (PWA) no base.html" || falha "base.html sem o manifesto"
+for f in manifest.json sw.js orbit-app.js sem-ligacao.html icone-192.png icone-512.png icone-maskable-512.png apple-touch-icon.png logotipo.png; do [ -s "$S/orbit-app/$f" ] && ok "orbit-app/$f" || falha "falta orbit-app/$f"; done
+grep -q "location = /orbit-sw.js" /etc/nginx/zulip-include/app.d/orbit-app.conf && ok "nginx: service worker" || falha "nginx sem /orbit-sw.js"
+grep -q "signup-link-wrapper" "$C" && ok "registo escondido (só convites)" || falha "folha sem o registo escondido"
 n=$(grep -rl "Zulip</title>" $D/templates | wc -l); [ "$n" = 0 ] && ok "títulos sem o nome do fabricante" || falha "$n títulos com «Zulip»"
 grep -q "from_name = settings.INSTALLATION_NAME" $D/zerver/lib/send_email.py && ok "remetente do correio" || falha "remetente do correio"
 grep -q "Powered by <a href=\"https://stratechna.com/orbit/\">" $D/templates/zerver/footer.html && ok "rodapé" || falha "rodapé"

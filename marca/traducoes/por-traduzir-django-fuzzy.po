@@ -1,0 +1,460 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+#
+# Translators:
+# Cláudio Martins, 2022
+# supermarsx, 2024
+# João Alves <suri.cata.ja@gmail.com>, 2021-2022
+# supermarsx, 2024
+# Tim Abbott <tabbott@kandralabs.com>, 2024
+# tmpod <tom@tmpod.dev>, 2025
+msgid ""
+msgstr ""
+"Project-Id-Version: Stratechna Chat\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-09-08 16:10+0000\n"
+"PO-Revision-Date: 2025-08-07 23:52+0000\n"
+"Last-Translator: Alex Vandiver <alexmv@zulip.com>\n"
+"Language-Team: Portuguese (Portugal) <https://hosted.weblate.org/projects/"
+"zulip/django/pt_PT/>\n"
+"Language: pt_PT\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n == 0 || n == 1) ? 0 : n != 0 && n % "
+"1000000 == 0 ? 1 : 2;\n"
+"X-Generator: Weblate 5.13-dev\n"
+
+#: templates/500.html:42
+#, fuzzy, python-format
+#| msgid ""
+#| "\n"
+#| "                In the meantime, you can <a href=\"mailto:"
+#| "%(support_email)s\">contact\n"
+#| "                this server's administrators</a> for support.\n"
+#| "                "
+msgid ""
+"<a href=\"mailto:%(support_email)s\">Contact this server's administrators</"
+"a> for support."
+msgstr ""
+"\n"
+"                Entretanto poderá <a href=\"mailto:"
+"%(support_email)s\">contactar o administrador\n"
+"                deste servidor</a> para obter suporte.\n"
+"                "
+
+#: templates/zerver/confirm_continue_registration.html:18
+#, fuzzy, python-format
+#| msgid "Your account email: %(email)s"
+msgid "No account found for %(email)s."
+msgstr "O endereço de email da sua conta: %(email)s"
+
+#: templates/zerver/deactivated.html:38
+#, fuzzy
+#| msgid "This organization has been deactivated"
+msgid ""
+"This organization has been deactivated, and all organization data has been "
+"deleted."
+msgstr "Esta organização foi desativada"
+
+#: templates/zerver/deactivated.html:40
+#, fuzzy, python-format
+#| msgid ""
+#| "\n"
+#| "                In the meantime, you can <a href=\"mailto:"
+#| "%(support_email)s\">contact Zulip support</a>.\n"
+#| "                "
+msgid ""
+"You can <a href=\"mailto:%(support_email)s\">contact Zulip support</a> to "
+"inquire about reusing this URL for a new organization."
+msgstr ""
+"\n"
+"                Entretanto poderá <a href=\"mailto:"
+"%(support_email)s\">contactar o suporte Stratechna Chat</a>.\n"
+"                "
+
+#: templates/zerver/deactivated.html:44
+#, fuzzy, python-format
+#| msgid ""
+#| "\n"
+#| "                In the meantime, you can <a href=\"mailto:"
+#| "%(support_email)s\">contact\n"
+#| "                this server's administrators</a> for support.\n"
+#| "                "
+msgid ""
+"You can <a href=\"mailto:%(support_email)s\">contact this Zulip server's "
+"administrators</a> to inquire about reusing this URL for a new organization."
+msgstr ""
+"\n"
+"                Entretanto poderá <a href=\"mailto:"
+"%(support_email)s\">contactar o administrador\n"
+"                deste servidor</a> para obter suporte.\n"
+"                "
+
+#: templates/zerver/deactivated.html:49
+#, fuzzy
+#| msgid "This organization has been deactivated"
+msgid "This organization has been deactivated."
+msgstr "Esta organização foi desativada"
+
+#: templates/zerver/emails/digest.html:44
+#: templates/zerver/emails/missed_message.html:17
+#, fuzzy, python-format
+#| msgid ""
+#| "This email does not include message content because your organization has "
+#| "disabled <a class=\"content_disabled_help_link\" "
+#| "href=\"%(help_url)s\">message content appearing in email notifications</"
+#| "a>."
+msgid ""
+"This email does not include message content because your organization <a "
+"class=\"content_disabled_help_link\" href=\"%(help_url)s\">hides message "
+"content</a> in email notifications."
+msgstr ""
+"Esta mensagem não inclui os conteúdos da mensagem pois a sua organização "
+"desativou o<a class=\"content_disabled_help_link\" "
+"href=\"%(help_url)s\">conteúdo das mensagens aparecer nas notificações por "
+"email</a>."
+
+#: templates/zerver/emails/digest.html:46
+#: templates/zerver/emails/missed_message.html:19
+#, fuzzy, python-format
+#| msgid ""
+#| "This email does not include message content because you have disabled <a "
+#| "class=\"content_disabled_help_link\" href=\"%(alert_notif_url)s\">message "
+#| "content appearing in email notifications</a>."
+msgid ""
+"This email does not include message content because you have chosen to <a "
+"class=\"content_disabled_help_link\" href=\"%(help_url)s\">hide message "
+"content</a> in email notifications."
+msgstr ""
+"A mensagem não inclui o conteúdo das mensagens porque desativou o<a "
+"class=\"content_disabled_help_link\" href=\"%(alert_notif_url)s\">conteúdo "
+"das mensagens de aparecer nas notificações por email</a>."
+
+#: templates/zerver/emails/digest.html:50
+#, fuzzy, python-format
+#| msgid "Click here to log in to Zulip and catch up."
+msgid "<a href=\"%(realm_url)s\">Log in</a> to Zulip to catch up."
+msgstr "Clique aqui para iniciar sessão e acompanhe as novidades."
+
+#: templates/zerver/emails/digest.txt:22
+#: templates/zerver/emails/missed_message.txt:11
+#, fuzzy, python-format
+#| msgid ""
+#| "\n"
+#| "This email does not include message content because your organization has "
+#| "disabled message content appearing in email notifications.\n"
+#| "See %(hide_content_url)s for more details.\n"
+msgid ""
+"This email does not include message content because your organization hides "
+"message content in email notifications. See %(hide_content_url)s for more "
+"details."
+msgstr ""
+"\n"
+"Esta mensagem não inclui o conteúdo de mensagens pois a sua organização "
+"desativou o conteúdo de mensagens nas notificações por email.\n"
+"Ver%(hide_content_url)s para mais informações.\n"
+
+#: templates/zerver/emails/digest.txt:26
+#: templates/zerver/emails/missed_message.txt:15
+#, fuzzy, python-format
+#| msgid ""
+#| "\n"
+#| "This email does not include message content because you have disabled "
+#| "message content appearing in email notifications.\n"
+#| "See %(alert_notif_url)s for more details.\n"
+msgid ""
+"This email does not include message content because you have chosen to hide "
+"message content in email notifications. See %(help_url)s for more details."
+msgstr ""
+"\n"
+"Esta mensagem não inclui conteúdo da mensagem porque desativou o conteúdo de "
+"mensagens nas notificações por email.\n"
+"Ver%(alert_notif_url)s para mais informações.\n"
+
+#: templates/zerver/emails/digest.txt:32
+#, fuzzy, python-format
+#| msgid "Click here to log in to Zulip and catch up: %(organization_url)s."
+msgid "Log in to Zulip to catch up: %(organization_url)s."
+msgstr ""
+"Clique aqui para iniciar sessão no Stratechna Chat e acompanhe as novidades: "
+"%(organization_url)s."
+
+#: templates/zerver/emails/remote_billing_legacy_server_confirm_login.html:12
+#, fuzzy
+#| msgid "Click the link below to log in."
+msgid "Click the button below to log in."
+msgstr "Clique na ligação abaixo para iniciar sessão."
+
+#: templates/zerver/login.html:156
+#, fuzzy
+#| msgid "Already have an account?"
+msgid "Don't have an account?"
+msgstr "Já tem uma conta?"
+
+#: templates/zerver/realm_creation_form.html:96
+#, fuzzy
+#| msgid ""
+#| "\n"
+#| "                Or import\n"
+#| "                from <a href=\"/help/import-from-slack\">Slack</a>, <a "
+#| "href=\"/help/import-from-mattermost\">Mattermost</a>,\n"
+#| "                or <a href=\"/help/import-from-rocketchat\">Rocket.Chat</"
+#| "a>.\n"
+#| "                "
+msgid ""
+"Learn how to import from <a href=\"/help/import-from-"
+"mattermost\">Mattermost</a> or <a href=\"/help/import-from-"
+"rocketchat\">Rocket.Chat</a>."
+msgstr ""
+"\n"
+"                Ou importe\n"
+"                do<a href=\"/help/import-from-slack\">Slack</a>, <a href=\"/"
+"help/import-from-mattermost\">Mattermost</a>,\n"
+"                ou<a href=\"/help/import-from-rocketchat\">Rocket.Chat</a>.\n"
+"                "
+
+#: templates/zerver/realm_creation_form.html:104
+#, fuzzy
+#| msgid "Private, shared history"
+msgid "Import chat history?"
+msgstr "Privado, histórico partilhado"
+
+#: templates/zerver/realm_import_post_process.html:5
+#, fuzzy
+#| msgid "Invalid organization"
+msgid "Finalize organization import"
+msgstr "Organização inválida"
+
+#: templates/zerver/realm_import_post_process.html:13
+#, fuzzy
+#| msgid "Organization moved"
+msgid "Organization import completed!"
+msgstr "Organização movida"
+
+#: templates/zerver/realm_import_post_process.html:31
+#, fuzzy
+#| msgid "Create your account"
+msgid "Select your account"
+msgstr "Crie a sua conta"
+
+#: templates/zerver/slack_import.html:22
+#, fuzzy
+#| msgid "Export still in progress"
+msgid "Import progress"
+msgstr "Exportação ainda em processamento"
+
+#: zerver/actions/message_edit.py:1588
+#, fuzzy
+#| msgid "You do not have permission to post in this channel."
+msgid "You don't have permission to resolve topics in this channel."
+msgstr "Não tem permissão para publicar neste canal."
+
+#: zerver/actions/streams.py:195
+#, fuzzy, python-brace-format
+#| msgid "Channel {channel_name} un-archived."
+msgid "Channel #**{channel_name}** has been archived."
+msgstr "Canal {channel_name} retirado do arquivo."
+
+#: zerver/actions/streams.py:319
+#, fuzzy, python-brace-format
+#| msgid "Channel {channel_name} un-archived."
+msgid "Channel #**{channel_name}** has been unarchived."
+msgstr "Canal {channel_name} retirado do arquivo."
+
+#: zerver/forms.py:407 zerver/views/antispam.py:29
+#, fuzzy
+#| msgid "Embedded bots are not enabled."
+msgid "Challenges are not enabled."
+msgstr "Os bots embebidos não estão ativos."
+
+#: zerver/lib/channel_folders.py:26
+#, fuzzy
+#| msgid "Channel name can't be empty."
+msgid "Channel folder name can't be empty."
+msgstr "O nome do canal não pode estar em branco"
+
+#: zerver/lib/channel_folders.py:31
+#, fuzzy, python-brace-format
+#| msgid "Invalid character in channel name, at position {position}."
+msgid "Invalid character in channel folder name, at position {position}."
+msgstr "Caracter inválido no nome do canal, na posição {position}."
+
+#: zerver/lib/channel_folders.py:37
+#, fuzzy
+#| msgid "Channel named {channel_name} already exists"
+msgid "Channel folder name already in use"
+msgstr "Um canal chamado {channel_name} já existe"
+
+#: zerver/lib/channel_folders.py:76
+#, fuzzy
+#| msgid "Invalid channel ID"
+msgid "Invalid channel folder ID"
+msgstr "ID de canal inválido"
+
+#: zerver/lib/demo_organizations.py:17
+#, fuzzy
+#| msgid "Confirm your email address"
+msgid "Configure owner account email address."
+msgstr "Confirme o seu endereço de email"
+
+#: zerver/lib/exceptions.py:193
+#, fuzzy, python-brace-format
+#| msgid "Channel named {channel_name} already exists"
+msgid "Channel '{channel_name}' already exists"
+msgstr "Um canal chamado {channel_name} já existe"
+
+#: zerver/lib/exceptions.py:759
+#, fuzzy, python-brace-format
+#| msgid "'old' value does not match the expected value."
+msgid "'{field_name}' value does not match the expected value."
+msgstr "valor anterior não corresponde ao valor esperado."
+
+#: zerver/lib/exceptions.py:897
+#, fuzzy
+#| msgid "Server doesn't use the push notification service"
+msgid "Server is not configured to use push notification service."
+msgstr "O servidor não utiliza serviço de notificação push"
+
+#: zerver/lib/message_report.py:108
+#, fuzzy, python-brace-format
+#| msgid "{full_name} mentioned you:"
+msgid "{fullname}'s moderation requests"
+msgstr "{full_name} mencionou-o/a:"
+
+#: zerver/lib/navigation_views.py:20
+#, fuzzy
+#| msgid "Confirmation link does not exist"
+msgid "Navigation view does not exist."
+msgstr "A ligação de confirmação não existe"
+
+#: zerver/lib/onboarding.py:114
+#, fuzzy, python-brace-format
+#| msgid ""
+#| "\n"
+#| "Note that this is a [demo organization]({demo_organization_help_url}) "
+#| "and\n"
+#| "will be **automatically deleted** in 30 days.\n"
+msgid ""
+"\n"
+"Note that this is a [demo organization]({demo_organization_help_url}) and\n"
+"will be **automatically deleted** in 30 days, unless it's [converted into\n"
+"a permanent organization]({convert_demo_organization_help_url}).\n"
+msgstr ""
+"\n"
+"Note que esta é uma [organização de demonstração]"
+"({demo_organization_help_url}) e\n"
+"será **eliminada automaticamente** ao fim de 30 dias.\n"
+
+#: zerver/lib/push_notifications.py:1941
+#, fuzzy
+#| msgid "Server doesn't use the push notification service"
+msgid "Network error while connecting to Zulip push notification service."
+msgstr "O servidor não utiliza serviço de notificação push"
+
+#: zerver/lib/push_notifications.py:1954
+#, fuzzy
+#| msgid "Server doesn't use the push notification service"
+msgid "Internal server error on Zulip push notification service, retry later."
+msgstr "O servidor não utiliza serviço de notificação push"
+
+#: zerver/lib/reminders.py:21
+#, fuzzy, python-brace-format
+#| msgid "Channel name too long (limit: {max_length} characters)."
+msgid "Maximum reminder note length: {max_length} characters"
+msgstr "O nome do canal é demasiado longo (limite: {max_length} caracteres)."
+
+#: zerver/lib/reminders.py:109
+#, fuzzy
+#| msgid "Token does not exist"
+msgid "Reminder does not exist"
+msgstr "Código não existe"
+
+#: zerver/lib/typed_endpoint.py:319
+#, fuzzy, python-brace-format
+#| msgid "{var_name} does not have a length"
+msgid "{var_name} does not have the expected format"
+msgstr "{var_name} não tem um comprimento"
+
+#: zerver/lib/webhooks/common.py:343
+#, fuzzy, python-brace-format
+#| msgid "Operator {operator} not supported."
+msgid "The algorithm '{algorithm}' is not supported."
+msgstr "Operador {operator} não suportado."
+
+#: zerver/views/antispam.py:53
+#, fuzzy
+#| msgid "Failed to create Zoom call"
+msgid "Failed to generate challenge"
+msgstr "A criação de chamada Zoom falhou"
+
+#: zerver/views/message_report.py:29
+#, fuzzy
+#| msgid "Organization creation link required"
+msgid "An explanation is required."
+msgstr "Ligação de criação da organização obrigatória"
+
+#: zerver/views/message_report.py:32
+#, fuzzy
+#| msgid "Zephyr mirroring is not allowed in this organization"
+msgid "Message reporting is not enabled in this organization."
+msgstr "Espelhamento Zephyr não é permitido nesta organização"
+
+#: zerver/views/navigation_views.py:61
+#, fuzzy
+#| msgid "{hostname} is not a valid hostname"
+msgid "Custom views must have a valid name."
+msgstr "{hostname} não é um hostname válido"
+
+#: zerver/views/navigation_views.py:64 zerver/views/navigation_views.py:66
+#: zerver/views/navigation_views.py:92
+#, fuzzy
+#| msgid "Reaction already exists."
+msgid "Navigation view already exists."
+msgstr "Reação já existe."
+
+#: zerver/views/registration.py:1076
+#, fuzzy
+#| msgid "User not authenticated"
+msgid "Unauthenticated"
+msgstr "Utilizador não autenticado"
+
+#: zerver/views/registration.py:1107
+#, fuzzy
+#| msgid "moving messages"
+msgid "Importing messages…"
+msgstr "a mover mensagens"
+
+#: zerver/views/streams.py:653
+#, fuzzy, python-brace-format
+#| msgid "{user_full_name} subscribed you to the channel {channel_name}."
+msgid "{user_full_name} subscribed you to {channel_name}."
+msgstr "{user_full_name} subscreveu em seu nome ao canal {channel_name}."
+
+#: zerver/views/streams.py:1156
+#, fuzzy, python-brace-format
+#| msgid "**{policy}** channel created by {user_name}. **Description:**"
+msgid "**Web-public** channel created by {user_name}. **Description:**"
+msgstr "**{policy}** canal criado por {user_name}. **Descrição:**"
+
+#: zerver/views/streams.py:1160
+#, fuzzy, python-brace-format
+#| msgid "**{policy}** channel created by {user_name}. **Description:**"
+msgid "**Public** channel created by {user_name}. **Description:**"
+msgstr "**{policy}** canal criado por {user_name}. **Descrição:**"
+
+#: zerver/views/streams.py:1164
+#, fuzzy, python-brace-format
+#| msgid "**{policy}** channel created by {user_name}. **Description:**"
+msgid ""
+"**Private, shared history** channel created by {user_name}. **Description:**"
+msgstr "**{policy}** canal criado por {user_name}. **Descrição:**"
+
+#: zerver/views/streams.py:1168
+#, fuzzy, python-brace-format
+#| msgid "**{policy}** channel created by {user_name}. **Description:**"
+msgid ""
+"**Private, protected history** channel created by {user_name}. "
+"**Description:**"
+msgstr "**{policy}** canal criado por {user_name}. **Descrição:**"

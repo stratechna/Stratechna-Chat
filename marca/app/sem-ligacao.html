@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#22303d">
+<title>Stratechna Chat</title>
+<style>
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: #1a2a33; color: #e6ebef;
+    font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    padding: 0 16px; box-sizing: border-box;
+  }
+  img { width: 180px; max-width: 60vw; height: auto; margin-bottom: 32px; }
+  h1 { font-size: 20px; font-weight: 600; margin: 0 0 8px; }
+  p { margin: 0 0 24px; color: #a3b0bc; }
+  button {
+    font: inherit; font-weight: 600; color: #fff; background: #3d5163;
+    border: 0; border-radius: 6px; padding: 10px 24px; cursor: pointer;
+  }
+  button:hover { background: #5f7386; }
+</style>
+</head>
+<body>
+<main>
+  <img src="/static/orbit-app/logotipo.png" alt="Stratechna">
+  <h1 id="t">Sem ligação à Internet</h1>
+  <p id="p">As conversas abrem assim que a ligação voltar.</p>
+  <button id="b" type="button" onclick="location.href='/'">Tentar outra vez</button>
+</main>
+<script>
+  /* A língua do telemóvel ou do computador: esta página não tem sessão, por isso
+     não sabe a língua da ficha do cliente. Português por omissão. */
+  var L = {
+    en: [ 'No Internet connection', 'Your conversations open as soon as the connection is back.', 'Try again' ],
+    es: [ 'Sin conexión a Internet', 'Las conversaciones se abren en cuanto vuelva la conexión.', 'Intentar de nuevo' ],
+    fr: [ 'Pas de connexion Internet', 'Vos conversations s’ouvrent dès le retour de la connexion.', 'Réessayer' ]
+  }[ ( navigator.language || 'pt' ).slice( 0, 2 ) ];
+  if ( L ) {
+    document.documentElement.lang = navigator.language;
+    document.getElementById( 't' ).textContent = L[ 0 ];
+    document.getElementById( 'p' ).textContent = L[ 1 ];
+    document.getElementById( 'b' ).textContent = L[ 2 ];
+  }
+  window.addEventListener( 'online', function () { location.href = '/'; } );
+</script>
+</body>
+</html>

@@ -121,3 +121,18 @@ body:has(.portico-container) { background-color: #f6f9fa !important; }
 #footer a:hover, #footer a:focus { color: #ffffff !important; }
 
 ::selection { background: rgb(178 0 9 / 16%); }
+
+/* ── App instalada e telemóvel (27-11-2026, docs/PLANO-CHAT-PWA.md P2) ──────────
+   As organizações só aceitam convites (SETTING_INVITE_REQUIRED): o «Registar-se»
+   do topo e o «Ainda não tem conta? Registar-se» do formulário levavam a uma
+   página que só diz que é preciso convite — a frase por baixo já o diz. */
+.top-links a[href="/register/"],
+.signup-link-wrapper { display: none !important; }
+
+/* Na app instalada, a caixa de escrita e a barra de baixo ficam acima da barra
+   de gestos do iPhone/Android. */
+@media (display-mode: standalone) {
+    #compose,
+    .compose-content { padding-bottom: env(safe-area-inset-bottom); }
+    body { overscroll-behavior-y: none; }
+}

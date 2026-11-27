@@ -24,6 +24,18 @@ ARG ZULIP_VERSION=11.2-0
 FROM zulip/docker-zulip:${ZULIP_VERSION}
 
 ARG NOME="Stratechna Chat"
+
+# 0. O português de Portugal completo (27-11-2026, docs/PLANO-CHAT-PWA.md P2).
+#
+# O pt_PT do Zulip tinha 1 459 de 2 099 textos da app e 143 + 53 («fuzzy») do
+# servidor por traduzir — tudo isso aparecia em inglês. Vem antes dos passos de
+# marca, para que o nome do fabricante nunca chegue a ser escrito em inglês por
+# cima de uma frase que já tem tradução nossa.
+COPY marca/traducoes/pt_PT-frontend.json marca/traducoes/pt_PT-django.po /tmp/traducoes/
+COPY marca/traducoes_aplicar.py /tmp/traducoes_aplicar.py
+RUN set -eu; \
+    python3 /tmp/traducoes_aplicar.py /home/zulip/deployments/current/locale /tmp/traducoes; \
+    rm -rf /tmp/traducoes /tmp/traducoes_aplicar.py
 # 4. A app, depois de entrar.
 #
 # As traduções que existem levam o nome novo; as chaves que mencionam o
@@ -203,3 +215,30 @@ RUN set -eu; \
     grep -q "orbit-marca.css?v=4" /home/zulip/deployments/current/templates/zerver/base.html \
       || { echo "ERRO: a folha nao esta na versao 3 no base.html"; exit 1; }; \
     echo "letra e paleta Stratechna aplicadas"
+
+# 10. O Chat como app instalável (PWA), 27-11-2026 — docs/PLANO-CHAT-PWA.md.
+#
+# Manifesto, ícones e ecrãs de arranque nos estáticos da marca (caminho literal,
+# pela razão do passo 8), o <head> com as ligações no base.html (todas as
+# páginas, também as de entrada), e no nginx do contentor o service worker na
+# raiz e o caminho /orbit-avisos/ para o serviço chat-avisos (Web Push).
+# Nenhuma linha do Zulip muda: os avisos chegam pelo ZULIP_SERVICES_URL.
+COPY marca/app/ /home/zulip/prod-static/orbit-app/
+COPY marca/app/nginx-orbit-app.conf /etc/nginx/zulip-include/app.d/orbit-app.conf
+COPY marca/app_inserir.py /tmp/app_inserir.py
+RUN set -eu; \
+    A=/home/zulip/prod-static/orbit-app; \
+    rm -rf "$A/fonte" "$A/gerar.sh" "$A/LEIA-ME.md" "$A/nginx-orbit-app.conf"; \
+    for f in manifest.json sw.js orbit-app.js sem-ligacao.html icone-192.png icone-512.png icone-maskable-512.png apple-touch-icon.png cabeca.html; do \
+      [ -s "$A/$f" ] || { echo "ERRO: falta orbit-app/$f"; exit 1; }; \
+    done; \
+    [ "$(ls $A/arranque/*.png | wc -l)" = 15 ] || { echo "ERRO: faltam ecras de arranque"; exit 1; }; \
+    python3 /tmp/app_inserir.py "$A/cabeca.html" /home/zulip/deployments/current/templates/zerver/base.html; \
+    rm -f /tmp/app_inserir.py
+RUN set -eu; \
+    rm -f /home/zulip/prod-static/orbit-app/cabeca.html; \
+    grep -q "orbit-app/manifest.json" /home/zulip/deployments/current/templates/zerver/base.html; \
+    grep -q "include /etc/nginx/zulip-include/app.d/\*.conf" /etc/nginx/zulip-include/app \
+      || { echo "ERRO: o nginx do Zulip deixou de incluir app.d"; exit 1; }; \
+    sed -i 's#orbit-marca.css?v=4#orbit-marca.css?v=5#' /home/zulip/deployments/current/templates/zerver/base.html; \
+    echo "Chat como app: pronto"
