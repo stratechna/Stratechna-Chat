@@ -55,9 +55,9 @@ jobs:
         run: docker build --pull -t avisos:teste --label org.opencontainers.image.source=https://github.com/stratechna/Stratechna-Chat avisos
       - name: Verificar (arranca, gera as chaves e responde)
         run: |
-          docker run -d --name t -e ZULIP_ORG_ID=x -e ZULIP_ORG_KEY=y avisos:teste
-          for i in $(seq 1 20); do docker exec t python3 -c "import urllib.request,json;print(json.load(urllib.request.urlopen('http://127.0.0.1:8080/orbit-avisos/chave'))['chave'][:8])" && ok=1 && break; sleep 1; done
-          docker logs t; test "${ok:-}" = 1
+          docker run -d --name avisos-teste -e ZULIP_ORG_ID=x -e ZULIP_ORG_KEY=y avisos:teste
+          for i in $(seq 1 20); do docker exec avisos-teste python3 -c "import urllib.request,json;print(json.load(urllib.request.urlopen('http://127.0.0.1:8080/orbit-avisos/chave'))['chave'][:8])" && ok=1 && break; sleep 1; done
+          docker logs avisos-teste; test "${ok:-}" = 1
       - name: Publicar
         run: |
           echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
