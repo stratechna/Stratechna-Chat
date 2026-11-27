@@ -231,6 +231,11 @@ COPY marca/app_inserir.py /tmp/app_inserir.py
 # do Chat — o mesmo nome, por isso o template fica intocado; idem para os ícones de 128/512 px.
 COPY marca/app/apple-touch-icon.png /home/zulip/prod-static/images/logo/apple-touch-icon-precomposed.png
 # O ícone do separador que a app troca depois de entrar (com e sem o número de não lidas): marca/favicon.py.
+# E a própria linha do `apple-touch-icon-precomposed` sai da página da app: o iPhone guardava o ícone desse endereço
+# (o do Zulip) e continuava a mostrá-lo; fica só o nosso `apple-touch-icon` versionado do cabeca.html.
+RUN set -eu; F=/home/zulip/deployments/current/templates/zerver/app/index.html; \
+    grep -q "apple-touch-icon-precomposed" "$F" || { echo "ERRO: a linha do apple-touch-icon-precomposed mudou"; exit 1; }; \
+    sed -i "/apple-touch-icon-precomposed/d" "$F"; ! grep -q "apple-touch-icon-precomposed" "$F"; echo "precomposed retirado da app"
 COPY marca/favicon.py /tmp/favicon.py
 COPY marca/app/fonte/chat.svg /tmp/chat.svg
 RUN python3 /tmp/favicon.py /home/zulip/prod-static/webpack-bundles /tmp/chat.svg && rm -f /tmp/favicon.py /tmp/chat.svg
