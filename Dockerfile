@@ -237,7 +237,7 @@ RUN set -eu; F=/home/zulip/deployments/current/templates/zerver/app/index.html; 
     grep -q "apple-touch-icon-precomposed" "$F" || { echo "ERRO: a linha do apple-touch-icon-precomposed mudou"; exit 1; }; \
     sed -i "/apple-touch-icon-precomposed/d" "$F"; ! grep -q "apple-touch-icon-precomposed" "$F"; echo "precomposed retirado da app"
 COPY marca/favicon.py /tmp/favicon.py
-COPY marca/app/fonte/chat.svg /tmp/chat.svg
+COPY marca/app/icone.svg /tmp/chat.svg
 RUN python3 /tmp/favicon.py /home/zulip/prod-static/webpack-bundles /tmp/chat.svg && rm -f /tmp/favicon.py /tmp/chat.svg
 COPY marca/app/icone-512.png /home/zulip/prod-static/images/logo/zulip-icon-512x512.png
 COPY marca/app/icone-192.png /home/zulip/prod-static/images/logo/zulip-icon-128x128.png

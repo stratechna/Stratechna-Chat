@@ -3,7 +3,7 @@
 # (rsvg-convert, python3) e o resultado entra no repositório; a construção da
 # imagem só copia os ficheiros.
 #
-#   ícone            — o ícone do Chat da grelha do Orbit (fonte/chat.svg =
+#   ícones: node gerar-icones.mjs (fundo branco, 27-11); o bloco abaixo era o estilo escuro antigo
 #                      orbit/public/icons/apps/chat.svg da app orbit)
 #   ecrãs de arranque — os mesmos do Orbit Mail (logótipo vertical da Stratechna
 #                      sobre #1a2a33), copiados de Stratechna-Mail/marca/app/arranque

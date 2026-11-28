@@ -11,10 +11,10 @@
  * para que o seu alcance seja o Chat inteiro. Mudar a VERSAO obriga os
  * navegadores a trocar a página guardada.
  */
-var VERSAO = 'chat-app-1';
+var VERSAO = 'chat-app-2';
 var SEM_LIGACAO = '/static/orbit-app/sem-ligacao.html';
 var GUARDAR = [ SEM_LIGACAO, '/static/orbit-app/logotipo.png' ];
-var ICONE = '/static/orbit-app/icone-192.png?v=2';
+var ICONE = '/static/orbit-app/icone-192.png?v=3';
 
 self.addEventListener( 'install', function ( e ) {
 	e.waitUntil( caches.open( VERSAO ).then( function ( c ) { return c.addAll( GUARDAR ); } ) );
