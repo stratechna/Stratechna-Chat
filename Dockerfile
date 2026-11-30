@@ -257,3 +257,22 @@ RUN set -eu; \
       || { echo "ERRO: o nginx do Zulip deixou de incluir app.d"; exit 1; }; \
     sed -i 's#orbit-marca.css?v=4#orbit-marca.css?v=5#' /home/zulip/deployments/current/templates/zerver/base.html; \
     echo "Chat como app: pronto"
+
+# 11. Entrar com a palavra-passe da caixa de correio (30-11-2026).
+#
+# Regra do Vítor: todas as apps do Orbit herdam as credenciais estabelecidas uma
+# única vez. As contas do Chat nascem sem palavra-passe; quem entrava direito no
+# Chat não tinha com que entrar. O módulo confirma a palavra-passe na caixa (IMAP
+# do BDS ou fornecedor de fora) e grava-a no Chat — igual ao Docs. Liga-se pelo
+# ponto previsto pelo Zulip, CUSTOM_AUTHENTICATION_WRAPPER_FUNCTION, no modelo das
+# definições que o arranque do contentor copia para /etc/zulip/settings.py.
+COPY --chown=zulip:zulip marca/stratechna_caixa.py /home/zulip/deployments/current/zproject/stratechna_caixa.py
+COPY --chown=zulip:zulip marca/bds-mail.crt /home/zulip/deployments/current/zproject/bds-mail.crt
+RUN set -eu; \
+    T=/home/zulip/deployments/current/zproject/prod_settings_template.py; \
+    [ -s "$T" ] || { echo "ERRO: falta o prod_settings_template.py"; exit 1; }; \
+    grep -q "CUSTOM_AUTHENTICATION_WRAPPER_FUNCTION" /home/zulip/deployments/current/zproject/default_settings.py \
+      || { echo "ERRO: o Zulip deixou de ter CUSTOM_AUTHENTICATION_WRAPPER_FUNCTION"; exit 1; }; \
+    printf '\n# Stratechna (30-11-2026): entrar com a palavra-passe da caixa — zproject/stratechna_caixa.py\nfrom zproject.stratechna_caixa import envolver as CUSTOM_AUTHENTICATION_WRAPPER_FUNCTION\n' >> "$T"; \
+    cd /home/zulip/deployments/current && python3 -c "import zproject.stratechna_caixa as m; assert callable(m.envolver)"; \
+    echo "Entrada pela caixa: pronta"
