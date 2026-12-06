@@ -276,3 +276,17 @@ RUN set -eu; \
     printf '\n# Stratechna (30-11-2026): entrar com a palavra-passe da caixa — zproject/stratechna_caixa.py\nfrom zproject.stratechna_caixa import envolver as CUSTOM_AUTHENTICATION_WRAPPER_FUNCTION\n' >> "$T"; \
     cd /home/zulip/deployments/current && python3 -c "import zproject.stratechna_caixa as m; assert callable(m.envolver)"; \
     echo "Entrada pela caixa: pronta"
+
+# 12. Sem o logótipo do Zulip no ecrã de carregamento (06-12-2026).
+#
+# O index.html traz o «Z» em SVG embutido no #app-loading; troca-se pelo símbolo
+# do Chat. A folha da marca sobe para v=6 (o .top-messages-logo e o aviso de
+# progresso mudam no orbit.css e o navegador guardava a v=5).
+COPY marca/carregamento.py /tmp/carregamento.py
+RUN set -eu; \
+    python3 /tmp/carregamento.py /home/zulip/deployments/current/templates/zerver/app/index.html; \
+    rm -f /tmp/carregamento.py; \
+    sed -i 's#orbit-marca.css?v=5#orbit-marca.css?v=6#' /home/zulip/deployments/current/templates/zerver/base.html; \
+    grep -q "orbit-marca.css?v=6" /home/zulip/deployments/current/templates/zerver/base.html \
+      || { echo "ERRO: a folha nao ficou na versao 6"; exit 1; }; \
+    echo "Carregamento sem o logotipo do Zulip: pronto"

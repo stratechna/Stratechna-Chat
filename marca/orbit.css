@@ -136,3 +136,41 @@ body:has(.portico-container) { background-color: #f6f9fa !important; }
     .compose-content { padding-bottom: env(safe-area-inset-bottom); }
     body { overscroll-behavior-y: none; }
 }
+
+/* ── Sem o logótipo do Zulip (06-12-2026) ─────────────────────────────────────
+   O «Z» aparecia por cima das mensagens (.top-messages-logo, molde do webpack)
+   e no aviso de progresso; passa a ser o símbolo do Chat. O do ecrã de
+   carregamento troca-se no próprio index.html (passo 12 do Dockerfile). */
+.top-messages-logo .messages-logo-svg,
+.alert-zulip-logo svg { display: none !important; }
+.top-messages-logo::before,
+.alert-zulip-logo::before {
+	content: "";
+	display: block;
+	width: 28px;
+	height: 28px;
+	margin: 0 auto;
+	background: url("/static/orbit-app/icone.svg?v=3") center / contain no-repeat;
+	border-radius: 7px;
+}
+.alert-zulip-logo::before { width: 20px; height: 20px; border-radius: 5px; }
+
+/* ── Telemóvel: responder mais fácil de ler (06-12-2026) ──────────────────────
+   A linha «Mensagem para #canal > tópico» é o sítio onde se toca para responder:
+   ficava com 29 px de altura e letra de 16 px. Passa a um alvo de 48 px. */
+@media (max-width: 767px) {
+	#compose_buttons .reply_button_container #left_bar_compose_reply_button_big {
+		font-size: 17px;
+		line-height: 1.35;
+		padding: 12px 14px;
+		min-height: 48px;
+	}
+	#compose_buttons .compose_new_conversation_button,
+	#compose_buttons .compose_new_direct_message_button {
+		min-width: 48px;
+		min-height: 48px;
+		font-size: 18px;
+	}
+	#compose-textarea,
+	.compose-textarea { font-size: 17px !important; line-height: 1.45; }
+}
