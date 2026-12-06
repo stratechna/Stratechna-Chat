@@ -182,8 +182,25 @@
 		} );
 	}
 
+	/* 4. Botão «Mensagem para #canal > tópico» (06-12-2026). Já se está dentro do
+	 * canal: fica só o tópico (no canal WhatsApp, o nome da pessoa). O Zulip monta
+	 * o «#canal > tópico» no código, não na tradução, por isso troca-se aqui. Em
+	 * mensagens privadas não há «#» e o texto fica como está. */
+	function soTopico( b ) {
+		var t = b.textContent;
+		var m = /^(.*?)#[^>]*?\s>\s(.+)$/.exec( t );
+		if ( m ) { b.textContent = m[ 1 ] + m[ 2 ]; }
+	}
+	function vigiarResponder() {
+		var b = document.getElementById( 'left_bar_compose_reply_button_big' );
+		if ( ! b ) { return setTimeout( vigiarResponder, 1000 ); }
+		soTopico( b );
+		new MutationObserver( function () { soTopico( b ); } ).observe( b, { childList: true, characterData: true, subtree: true } );
+	}
+
 	function arrancar() {
 		propor();
+		vigiarResponder();
 		setTimeout( avisos, 3000 );   // deixa a app do Chat acabar de carregar
 	}
 	if ( document.readyState === 'loading' ) { document.addEventListener( 'DOMContentLoaded', arrancar ); } else { arrancar(); }
