@@ -195,7 +195,37 @@
 		var b = document.getElementById( 'left_bar_compose_reply_button_big' );
 		if ( ! b ) { return setTimeout( vigiarResponder, 1000 ); }
 		soTopico( b );
-		new MutationObserver( function () { soTopico( b ); } ).observe( b, { childList: true, characterData: true, subtree: true } );
+		new MutationObserver( function () { soTopico( b ); abrirEscrita( b ); } ).observe( b, { childList: true, characterData: true, subtree: true } );
+		window.addEventListener( 'hashchange', function () { setTimeout( function () { abrirEscrita( b ); }, 300 ); } );
+		setTimeout( function () { abrirEscrita( b ); }, 500 );
+		document.addEventListener( 'click', function ( e ) {
+			if ( e.target && e.target.closest && e.target.closest( '#compose_close' ) ) { fechadaEm = location.hash; }
+		}, true );
+	}
+
+	/* 5. Como no WhatsApp (06-12-2026): no telemóvel, dentro de uma conversa (tópico
+	 * de um canal ou mensagem privada), a caixa de escrever e o botão de enviar
+	 * ficam sempre abertos — em vez da linha «Mensagem para…» que era preciso tocar.
+	 * Abre-se pelo próprio botão do Zulip e tira-se o foco, para o teclado não
+	 * saltar sozinho. Se a pessoa fechar a caixa (×), só volta a abrir noutra conversa. */
+	var fechadaEm = null;
+	function emConversa() {
+		var h = location.hash;
+		if ( /^#narrow\/(channel|stream)\/[^/]+\/topic\//.test( h ) || /^#narrow\/dm\//.test( h ) ) { return true; }
+		return /^#narrow\/(channel|stream)\/[^/]+\/?$/.test( h );
+	}
+	function abrirEscrita( b ) {
+		if ( ! window.matchMedia( '(max-width: 767px)' ).matches ) { return; }
+		var c = document.getElementById( 'compose' );
+		if ( ! c || c.classList.contains( 'compose-box-open' ) ) { return; }
+		if ( fechadaEm === location.hash || ! emConversa() || b.offsetParent === null ) { return; }
+		if ( /#/.test( b.textContent ) ) { return; }          // ainda sem o tópico escolhido
+		var antes = document.activeElement;
+		b.click();
+		setTimeout( function () {
+			var t = document.getElementById( 'compose-textarea' );
+			if ( t && document.activeElement === t ) { t.blur(); if ( antes && antes.focus && antes !== document.body ) { try { antes.focus( { preventScroll: true } ); } catch ( x ) {} } }
+		}, 50 );
 	}
 
 	function arrancar() {
