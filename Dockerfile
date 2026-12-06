@@ -290,3 +290,17 @@ RUN set -eu; \
     grep -q "orbit-marca.css?v=6" /home/zulip/deployments/current/templates/zerver/base.html \
       || { echo "ERRO: a folha nao ficou na versao 6"; exit 1; }; \
     echo "Carregamento sem o logotipo do Zulip: pronto"
+
+# 13. Conversas — a interface própria do Chat, como no WhatsApp (06-12-2026).
+#
+# docs/PLANO-CHAT-CONVERSAS.md. JavaScript sem compilação que fala com o Zulip
+# pela API, no mesmo endereço (/c/, servido pelo nginx do passo 10). O Zulip
+# continua a ser o motor; a sua interface fica para a administração.
+COPY marca/conversas/ /home/zulip/prod-static/orbit-conversas/
+RUN set -eu; \
+    for f in index.html app.js app.css; do \
+      [ -s "/home/zulip/prod-static/orbit-conversas/$f" ] || { echo "ERRO: falta orbit-conversas/$f"; exit 1; }; \
+    done; \
+    grep -q "location = /c/" /etc/nginx/zulip-include/app.d/orbit-app.conf || { echo "ERRO: nginx sem /c/"; exit 1; }; \
+    grep -q "orbit-app.js?v=5" /home/zulip/deployments/current/templates/zerver/base.html || { echo "ERRO: base.html sem o orbit-app.js v5"; exit 1; }; \
+    echo "Conversas: pronto"

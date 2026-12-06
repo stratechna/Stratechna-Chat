@@ -30,5 +30,8 @@ n=$(grep -rl "Zulip</title>" $D/templates | wc -l); [ "$n" = 0 ] && ok "títulos
 grep -q "from_name = settings.INSTALLATION_NAME" $D/zerver/lib/send_email.py && ok "remetente do correio" || falha "remetente do correio"
 grep -q "Powered by <a href=\"https://stratechna.com/orbit/\">" $D/templates/zerver/footer.html && ok "rodapé" || falha "rodapé"
 grep -q "app-loading-logo\" xmlns" $D/templates/zerver/app/index.html && falha "ecrã de carregamento ainda com o logótipo do Zulip" || ok "ecrã de carregamento com o símbolo do Chat"
+for f in index.html app.js app.css; do [ -s "$S/orbit-conversas/$f" ] && ok "orbit-conversas/$f" || falha "falta orbit-conversas/$f"; done
+grep -q "location = /c/" /etc/nginx/zulip-include/app.d/orbit-app.conf && ok "nginx: Conversas em /c/" || falha "nginx sem /c/"
+grep -q "\"start_url\": \"/c/\"" $S/orbit-app/manifest.json && ok "app instalada abre nas Conversas" || falha "manifesto sem /c/"
 echo; [ $F = 0 ] && echo "VERIFICAÇÃO OK" || { echo "VERIFICAÇÃO FALHOU ($F)"; exit 1; }
 '

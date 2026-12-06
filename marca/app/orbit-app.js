@@ -19,6 +19,22 @@
 	if ( window.__orbitChatApp ) { return; }
 	window.__orbitChatApp = true;
 
+	/* 0. Conversas (06-12-2026, docs/PLANO-CHAT-CONVERSAS.md). A entrada do Chat e
+	 * os avisos («/#narrow/...») abrem a interface própria em /c/. O Zulip original
+	 * fica para a administração (#settings, #organization…) e para quem abre
+	 * «/?zulip=1». */
+	var conversas = location.pathname.indexOf( '/c/' ) === 0;
+	if ( location.pathname === '/' && ! /[?&]zulip=1\b/.test( location.search ) ) {
+		var h = location.hash;
+		if ( ! h || h === '#' || /^#(narrow\/|inbox|recent|feed|all_messages)/.test( h ) ) {
+			var resto = /^#narrow\//.test( h ) ? h : '';
+			if ( document.getElementById( 'page-params' ) || document.querySelector( '#app-loading, .app' ) ) {
+				location.replace( '/c/' + resto );
+				return;
+			}
+		}
+	}
+
 	var guardar = {
 		ler: function ( k ) { try { return localStorage.getItem( k ); } catch ( x ) { return null; } },
 		gravar: function ( k, v ) { try { localStorage.setItem( k, v ); } catch ( x ) {} }
@@ -111,7 +127,7 @@
 	/* 3. Avisos. */
 	function csrf() {
 		var i = document.querySelector( 'input[name="csrfmiddlewaretoken"]' );
-		return i ? i.value : null;
+		return i ? i.value : ( window.__orbitCsrf || null );   // nas Conversas, o token que a app leu
 	}
 	function b64url( bytes ) {
 		var s = '';
@@ -157,7 +173,8 @@
 	}
 	function avisos() {
 		if ( ! instalada && ! telemovel ) { return; }      // só no telemóvel/app; no computador o Zulip já avisa com o separador aberto
-		if ( ! registo || ! ( 'PushManager' in window ) || ! ( 'Notification' in window ) || ! csrf() ) { return; }
+		if ( ! registo || ! ( 'PushManager' in window ) || ! ( 'Notification' in window ) ) { return; }
+		if ( ! csrf() ) { if ( conversas && ( avisos.tentativas = ( avisos.tentativas || 0 ) + 1 ) < 15 ) { setTimeout( avisos, 2000 ); } return; }
 		registo.then( function ( reg ) {
 			if ( ! reg ) { return; }
 			var token = tokenDoAparelho();
@@ -230,7 +247,7 @@
 
 	function arrancar() {
 		propor();
-		vigiarResponder();
+		if ( ! conversas ) { vigiarResponder(); }   // só na página do Zulip
 		setTimeout( avisos, 3000 );   // deixa a app do Chat acabar de carregar
 	}
 	if ( document.readyState === 'loading' ) { document.addEventListener( 'DOMContentLoaded', arrancar ); } else { arrancar(); }

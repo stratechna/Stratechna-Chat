@@ -11,7 +11,7 @@
  * para que o seu alcance seja o Chat inteiro. Mudar a VERSAO obriga os
  * navegadores a trocar a página guardada.
  */
-var VERSAO = 'chat-app-2';
+var VERSAO = 'chat-app-3';
 var SEM_LIGACAO = '/static/orbit-app/sem-ligacao.html';
 var GUARDAR = [ SEM_LIGACAO, '/static/orbit-app/logotipo.png' ];
 var ICONE = '/static/orbit-app/icone-192.png?v=3';
@@ -60,7 +60,9 @@ self.addEventListener( 'push', function ( e ) {
 
 self.addEventListener( 'notificationclick', function ( e ) {
 	e.notification.close();
-	var url = ( e.notification.data && e.notification.data.url ) || '/';
+	var url = ( e.notification.data && e.notification.data.url ) || '/c/';
+	// Os avisos do Zulip apontam para «/#narrow/...»: abrem-se nas Conversas (06-12-2026).
+	url = url.replace( /^(https?:\/\/[^/]+)?\/(#narrow\/|$)/, function ( t, base, resto ) { return ( base || '' ) + '/c/' + resto; } );
 	e.waitUntil( self.clients.matchAll( { type: 'window', includeUncontrolled: true } ).then( function ( lista ) {
 		for ( var i = 0; i < lista.length; i++ ) {
 			if ( new URL( lista[ i ].url ).origin === self.location.origin && 'focus' in lista[ i ] ) {

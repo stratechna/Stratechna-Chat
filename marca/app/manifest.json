@@ -4,7 +4,7 @@
   "short_name": "Chat",
   "description": "Conversas internas da equipa — Stratechna Chat, parte do Stratechna Orbit.",
   "lang": "pt-PT",
-  "start_url": "/?app=1",
+  "start_url": "/c/",
   "scope": "/",
   "display": "standalone",
   "orientation": "any",
