@@ -151,6 +151,7 @@ svg.i { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-widt
 .inicio img { width: 72px; height: 72px; border-radius: 16px; opacity: .9; margin-bottom: 12px; }
 
 /* painel */
+.casa:not(.com-lado) > .lado { display: none; }
 .lado { background: var(--surface); border-left: 1px solid var(--line); padding: 20px 18px; overflow-y: auto; min-height: 0; }
 .lado .av { margin: 0 auto 10px; }
 .lado h2 { text-align: center; margin: 0; font-size: 16px; font-weight: 600; }
@@ -213,3 +214,24 @@ svg.i { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-widt
 	.fab { display: none; }
 	.col-topo .ib.so-tel { display: none; }
 }
+
+/* 2.ª versão (07-12-2026): reacções, menu da mensagem, guardadas, edição */
+.b { -webkit-touch-callout: none; }
+.b.guardada::after { content: "★"; position: absolute; top: 4px; left: -16px; font-size: 11px; color: #d4a017; }
+.b.meu.guardada::after { left: auto; right: -16px; }
+.b { position: relative; }
+.reacoes { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.reacao { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 1px 8px; font: inherit; font-size: 13px; line-height: 20px; cursor: pointer; }
+.reacao.minha { border-color: var(--azul); background: var(--azul-bg); }
+.menu-msg { position: fixed; z-index: 60; min-width: 220px; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--sombra); padding: 6px; }
+.menu-reacoes { display: flex; gap: 2px; padding: 2px 2px 6px; border-bottom: 1px solid var(--line); margin-bottom: 4px; }
+.menu-reacoes button { border: 0; background: transparent; font-size: 22px; line-height: 1; padding: 6px; border-radius: 10px; cursor: pointer; }
+.menu-reacoes button:hover, .menu-reacoes button.minha { background: var(--surface-2); }
+.menu-item { display: flex; align-items: center; gap: 10px; width: 100%; border: 0; background: transparent; color: inherit; font: inherit; font-size: 14px; text-align: left; padding: 9px 10px; border-radius: 8px; cursor: pointer; }
+.menu-item:hover { background: var(--surface-2); }
+.menu-item svg.i { width: 18px; height: 18px; }
+.menu-item.perigo { color: var(--acao); }
+.menu-item.perigo svg.i { stroke: var(--acao); }
+.a-editar { display: flex; align-items: center; gap: 8px; margin: 0 12px; padding: 6px 10px; border-radius: 10px 10px 0 0; background: var(--azul-bg); color: var(--azul); font-size: 13px; font-weight: 600; }
+.a-editar span { flex: 1; }
+.a-editar svg.i { stroke: var(--azul); width: 16px; height: 16px; }
