@@ -171,17 +171,27 @@
 			} );
 		} ).then( function ( r ) { if ( ! r.ok ) { throw new Error( 'avisos ' + r.status ); } } );
 	}
+	/* 10-12-2026: também no computador. Antes só havia avisos com o separador aberto;
+	 * agora o computador fica com a sua subscrição Web Push e recebe-os com o
+	 * navegador aberto, mesmo sem o Chat. Nas Conversas a faixa é a delas (pedem a
+	 * autorização e chamam window.orbitChatAvisos); aqui só se liga em silêncio.
+	 * «orbit-chat-push» = este aparelho recebe por Web Push (as Conversas deixam de
+	 * mostrar os seus, para não chegarem dois). */
+	var computador = ! instalada && ! telemovel;
+	function marcarPush( sim ) { guardar.gravar( 'orbit-chat-push', sim ? '1' : '0' ); }
+	window.orbitChatAvisos = function () { avisos.tentativas = 0; avisos(); };
 	function avisos() {
-		if ( ! instalada && ! telemovel ) { return; }      // só no telemóvel/app; no computador o Zulip já avisa com o separador aberto
 		if ( ! registo || ! ( 'PushManager' in window ) || ! ( 'Notification' in window ) ) { return; }
 		if ( ! csrf() ) { if ( conversas && ( avisos.tentativas = ( avisos.tentativas || 0 ) + 1 ) < 15 ) { setTimeout( avisos, 2000 ); } return; }
 		registo.then( function ( reg ) {
 			if ( ! reg ) { return; }
 			var token = tokenDoAparelho();
 			if ( Notification.permission === 'granted' ) {
-				ligar( reg, token ).catch( function () {} );   // em silêncio: mantém a subscrição em dia
+				ligar( reg, token ).then( function () { marcarPush( true ); }, function () { marcarPush( false ); } );   // em silêncio: mantém a subscrição em dia
 				return;
 			}
+			marcarPush( false );
+			if ( computador && conversas ) { return; }        // a faixa é a das Conversas
 			if ( Notification.permission === 'denied' || adiado( 'orbit-chat-avisos', 7 ) ) { return; }
 			if ( ios && ! instalada ) { return; }              // no iPhone só há avisos com a app no ecrã principal
 			faixa( T.avisos, [
@@ -190,6 +200,7 @@
 					Notification.requestPermission().then( function ( p ) {
 						if ( p !== 'granted' ) { faixa( T.recusado, [], 'orbit-chat-avisos' ); return; }
 						return ligar( reg, token ).then( function () {
+							marcarPush( true );
 							var ok = faixa( T.feito, [], null );
 							setTimeout( function () { ok.remove(); }, 4000 );
 						} );

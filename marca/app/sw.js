@@ -11,7 +11,7 @@
  * para que o seu alcance seja o Chat inteiro. Mudar a VERSAO obriga os
  * navegadores a trocar a página guardada.
  */
-var VERSAO = 'chat-app-3';
+var VERSAO = 'chat-app-4';
 var SEM_LIGACAO = '/static/orbit-app/sem-ligacao.html';
 var GUARDAR = [ SEM_LIGACAO, '/static/orbit-app/logotipo.png' ];
 var ICONE = '/static/orbit-app/icone-192.png?v=3';
@@ -52,9 +52,15 @@ self.addEventListener( 'push', function ( e ) {
 		} ) );
 		return;
 	}
-	e.waitUntil( self.registration.showNotification( d.titulo || 'Stratechna Chat', {
-		body: d.corpo || '', tag: d.etiqueta || undefined, renotify: !! d.etiqueta,
-		icon: ICONE, badge: ICONE, data: { url: d.url || '/' }
+	// 10-12-2026: com o Chat à frente (janela visível e com o foco) não se avisa — a pessoa já está a ver.
+	e.waitUntil( self.clients.matchAll( { type: 'window', includeUncontrolled: true } ).then( function ( lista ) {
+		for ( var i = 0; i < lista.length; i++ ) {
+			if ( lista[ i ].focused && lista[ i ].visibilityState === 'visible' ) { return; }
+		}
+		return self.registration.showNotification( d.titulo || 'Stratechna Chat', {
+			body: d.corpo || '', tag: d.etiqueta || undefined, renotify: !! d.etiqueta,
+			icon: ICONE, badge: ICONE, data: { url: d.url || '/' }
+		} );
 	} ) );
 } );
 

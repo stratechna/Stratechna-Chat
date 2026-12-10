@@ -408,6 +408,7 @@
 	function avisar( c, m ) {
 		if ( pequenoToque || ! S.avisosLigados || ! ( 'Notification' in window ) || Notification.permission !== 'granted' ) { return; }
 		if ( document.visibilityState === 'visible' && document.hasFocus() ) { return; }
+		try { if ( localStorage.getItem( 'orbit-chat-push' ) === '1' ) { return; } } catch ( x ) {}   // 10-12-2026: este aparelho recebe-os por Web Push (sw.js)
 		var g = c.sid ? S.grupos.get( c.sid ) : null;
 		var titulo = c.tipo === 'externo' ? nomeDe( c ) + ' · ' + rotuloExterno( c.origem ) : c.tipo === 'assunto' ? ( g ? g.name : '' ) + ' › ' + nomeDe( c ) : m.sender_full_name;
 		var corpo = ( c.tipo === 'assunto' ? m.sender_full_name + ': ' : '' ) + textoDe( m._ext ? m._ext.html : m.content ).slice( 0, 180 );
@@ -517,7 +518,7 @@
 		R.col.appendChild( topo );
 		if ( ! pequenoToque && 'Notification' in window && Notification.permission === 'default' && S.separador === 'conversas' ) {
 			R.col.appendChild( el( 'div', { class: 'faixa-avisos' }, ic( 'sino' ), el( 'span', { style: 'flex:1', text: T('Receber avisos de mensagens novas neste computador.') } ),
-				el( 'button', { onclick: function () { Notification.requestPermission().then( function ( p ) { S.avisosLigados = p === 'granted'; desenharCol(); } ); } }, T('Ativar') ) ) );
+				el( 'button', { onclick: function () { Notification.requestPermission().then( function ( p ) { S.avisosLigados = p === 'granted'; if ( S.avisosLigados && window.orbitChatAvisos ) { window.orbitChatAvisos(); } desenharCol(); } ); } }, T('Ativar') ) ) );
 		}
 		var entrada = el( 'input', { id: 'procura', type: 'search', placeholder: S.separador === 'conversas' ? T('Procurar conversas e mensagens') : T('Procurar'), value: S.procura, autocomplete: 'off',
 			oninput: function ( e ) { S.procura = e.target.value; desenharLista(); procurarMensagens(); } } );

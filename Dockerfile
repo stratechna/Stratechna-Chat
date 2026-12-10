@@ -302,5 +302,5 @@ RUN set -eu; \
       [ -s "/home/zulip/prod-static/orbit-conversas/$f" ] || { echo "ERRO: falta orbit-conversas/$f"; exit 1; }; \
     done; \
     grep -q "location = /c/" /etc/nginx/zulip-include/app.d/orbit-app.conf || { echo "ERRO: nginx sem /c/"; exit 1; }; \
-    grep -q "orbit-app.js?v=5" /home/zulip/deployments/current/templates/zerver/base.html || { echo "ERRO: base.html sem o orbit-app.js v5"; exit 1; }; \
+    grep -q "orbit-app.js?v=6" /home/zulip/deployments/current/templates/zerver/base.html || { echo "ERRO: base.html sem o orbit-app.js v5"; exit 1; }; \
     echo "Conversas: pronto"
